@@ -12,6 +12,7 @@ urlpatterns = [
     path("chat/", include("chat.urls")),
     # HTML pages
     path("signup/", lambda r: render(r, "accounts/signup.html"), name="signup-page"),
+    path("login/", lambda r: render(r, "accounts/login.html"), name="login-page"),
     path("users/", lambda r: render(r, "accounts/user_list.html"), name="users-page"),
 ]
 
