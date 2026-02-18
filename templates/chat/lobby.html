@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Enter Room</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { margin-bottom: 20px; color: #333; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; margin-bottom: 15px; }
+        button { background: #2196F3; color: #fff; padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; }
+        button:hover { background: #1976D2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Join a Chat Room</h2>
+        <input type="text" id="room-name" placeholder="Enter room name">
+        <input type="text" id="username" placeholder="Enter your name">
+        <button id="join-btn">Join Room</button>
+    </div>
+
+    <script>
+        function joinRoom() {
+            const room = document.getElementById('room-name').value.trim();
+            const name = document.getElementById('username').value.trim();
+            if (room && name) {
+                localStorage.setItem('chat_username', name);
+                window.location.href = '/chat/' + room + '/';
+            }
+        }
+
+        document.getElementById('join-btn').addEventListener('click', joinRoom);
+        document.getElementById('room-name').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') joinRoom();
+        });
+        document.getElementById('username').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') joinRoom();
+        });
+    </script>
+</body>
+</html>

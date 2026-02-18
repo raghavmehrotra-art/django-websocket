@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Users</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 40px; }
+        h2 { margin-bottom: 20px; color: #333; }
+        table { width: 100%; max-width: 900px; margin: 0 auto; border-collapse: collapse; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #2196F3; color: #fff; }
+        tr:hover { background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; }
+        img.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Registered Users</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody id="user-table"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadUsers() {
+            const res = await fetch('/api/accounts/users/');
+            const users = await res.json();
+            const tbody = document.getElementById('user-table');
+
+            users.forEach(user => {
+                const img = user.profile_image
+                    ? `<img class="avatar" src="${user.profile_image}" alt="">`
+                    : '-';
+                const row = `<tr>
+                    <td>${img}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.mobile}</td>
+                    <td>${user.latitude}, ${user.longitude}</td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+        loadUsers();
+    </script>
+</body>
+</html>
