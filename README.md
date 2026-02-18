@@ -1,4 +1,4 @@
-# TechQuadra - Python Assignment
+# Django + Websockets - Python Assignment
 
 A Django REST Framework project implementing user authentication, location-based filtering, and real-time chat with WebSockets.
 
