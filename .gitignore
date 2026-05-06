@@ -6,3 +6,6 @@ venv/
 .venv/
 media/
 .DS_Store
+.libx_venv
+*.pyc
+*.pyo
